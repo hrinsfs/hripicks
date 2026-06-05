@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRI picks</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+  <!-- ✅ Builder.io SDK -->
+  <script src="https://cdn.builder.io/js/webcomponents"></script>
+
+  <script src="/_sdk/element_sdk.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+    .fade-in { animation: fadeIn 0.6s ease forwards; opacity: 0; }
+    @keyframes fadeIn { to { opacity: 1; } }
+  </style>
+
+  <script>
+    // ✅ Builder init (drag & drop CMS)
+    builder.init('YOUR_PUBLIC_KEY');
+  </script>
+
+  <script src="/_sdk/data_sdk.js"></script>
+</head>
+
+<body class="h-full">
+
+<div id="app" class="w-full h-full overflow-auto" style="background-color:#f5f7fa;font-family:'DM Sans',sans-serif;">
+
+  <!-- ================= HEADER ================= -->
+  <builder-component name="hri-header">
+    <header style="background-color:#2b5a9e;" class="sticky top-0 z-50 shadow-lg">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <img src="https://i.imgur.com/1zAnPjT.png" class="w-16 h-16">
+          <div>
+            <h1 id="site-title" class="text-2xl font-bold text-white">HRI picks</h1>
+            <p id="site-subtitle" class="text-sm text-blue-200">Curated resources for HR professionals</p>
+          </div>
+        </div>
+      </div>
+    </header>
+  </builder-component>
+
+  <!-- ================= HERO ================= -->
+  <builder-component name="hri-hero">
+    <section class="py-20 text-center" style="background:linear-gradient(180deg,#2b5a9e,#f5f7fa);">
+      <h2 class="text-5xl font-bold text-white">Your HR Knowledge Hub</h2>
+      <p class="mt-4 text-white/90 max-w-2xl mx-auto">
+        Handpicked HR articles, videos, podcasts and insights.
+      </p>
+    </section>
+  </builder-component>
+
+  <!-- ================= TRENDING ================= -->
+  <builder-component name="hri-trending">
+    <section id="trending" class="max-w-7xl mx-auto px-6 py-12">
+      <h3 class="text-2xl font-bold mb-6">Trending HR Topics</h3>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="bg-white p-6 rounded-xl card-hover">
+          <h4 class="font-bold text-lg">Agentic AI in HR</h4>
+          <p class="text-sm text-gray-600 mt-2">
+            AI that executes HR workflows autonomously.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl card-hover">
+          <h4 class="font-bold text-lg">Re-invention of HR Roles</h4>
+          <p class="text-sm text-gray-600 mt-2">
+            HR shifting toward strategic workforce design.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </builder-component>
+
+  <!-- ================= ARTICLES ================= -->
+  <builder-component name="hri-articles">
+    <section id="articles" class="max-w-7xl mx-auto px-6 py-12">
+      <h3 class="text-2xl font-bold mb-6">HR Articles</h3>
+      <div class="grid md:grid-cols-3 gap-6" id="articles-container"></div>
+    </section>
+  </builder-component>
+
+  <!-- ================= VIDEOS ================= -->
+  <builder-component name="hri-videos">
+    <section id="videos" style="background:#2b5a9e;" class="py-12 px-6">
+      <div class="max-w-7xl mx-auto text-white">
+        <h3 class="text-2xl font-bold mb-6">HR Videos</h3>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <iframe class="w-full aspect-video rounded-xl"
+            src="https://www.youtube.com/embed/kt6Qm3esTP8"></iframe>
+        </div>
+
+      </div>
+    </section>
+  </builder-component>
+
+  <!-- ================= PODCASTS ================= -->
+  <builder-component name="hri-podcasts">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h3 class="text-2xl font-bold mb-6">HR Podcasts</h3>
+      <div id="podcasts-container"></div>
+    </section>
+  </builder-component>
+
+  <!-- ================= KNOWLEDGE ================= -->
+  <builder-component name="hri-knowledge">
+    <section class="py-12 px-6" style="background:#e8f0f9;">
+      <div class="max-w-7xl mx-auto">
+        <h3 class="text-2xl font-bold mb-6">Useful General Knowledge</h3>
+        <div class="grid md:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+  </builder-component>
+
+  <!-- ================= ARCHIVES ================= -->
+  <builder-component name="hri-archives">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h3 class="text-2xl font-bold mb-6">Content Archives</h3>
+      <p class="text-gray-600 text-sm">
+        Fully editable archive blocks managed via Builder.io
+      </p>
+    </section>
+  </builder-component>
+
+  <!-- ================= FOOTER ================= -->
+  <builder-component name="hri-footer">
+    <footer style="background:#2b5a9e;" class="px-6 py-12 text-white">
+      <div class="max-w-7xl mx-auto">
+        <p class="text-sm text-white/70">
+          © 2026 HRI Picks — Builder.io enabled site
+        </p>
+      </div>
+    </footer>
+  </builder-component>
+
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
